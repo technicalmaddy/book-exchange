@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add a Book | Book Loop</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="/" class="logo">Book<span>Loop.</span></a>
+
+    <nav class="nav-links">
+        <a href="/">Home</a>
+        <a href="/books">Explore Books</a>
+        <a href="/add-book">Add Book</a>
+    </nav>
+
+    <a href="/books" class="nav-button">Browse Books</a>
+</header>
+
+<section class="form-section">
+
+    <div class="form-container">
+
+        <div class="form-heading">
+            <span class="eyebrow">SHARE YOUR KNOWLEDGE</span>
+
+            <h1>Add Your <span>Book</span></h1>
+
+            <p>
+                Give your old book a new home.
+                Fill in the details below.
+            </p>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="alert {{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST" action="/add-book">
+
+            <label>Book Title *</label>
+            <input type="text"
+                   name="title"
+                   placeholder="Enter book title"
+                   maxlength="150"
+                   required>
+
+            <label>Author Name *</label>
+            <input type="text"
+                   name="author"
+                   placeholder="Enter author name"
+                   maxlength="120"
+                   required>
+
+            <label>Book Category *</label>
+            <select name="category" required>
+                <option value="">Select category</option>
+                <option>Fiction</option>
+                <option>Education</option>
+                <option>Science</option>
+                <option>Technology</option>
+                <option>Self Help</option>
+                <option>Finance</option>
+                <option>History</option>
+                <option>Biography</option>
+                <option>Lifestyle</option>
+                <option>Other</option>
+            </select>
+
+            <label>Book Condition *</label>
+            <select name="condition" required>
+                <option value="">Select condition</option>
+                <option>Like New</option>
+                <option>Good</option>
+                <option>Acceptable</option>
+            </select>
+
+            <label>Book Description</label>
+            <textarea
+                name="description"
+                rows="4"
+                maxlength="1000"
+                placeholder="Write something about your book...">
+            </textarea>
+
+            <label>Book Image URL (Optional)</label>
+            <input type="url"
+                   name="image"
+                   placeholder="Paste an image URL">
+
+            <button type="submit" class="submit-button">
+                Add Book to Book Loop
+            </button>
+
+        </form>
+
+        <a href="/" class="back-link">← Back to Home</a>
+
+    </div>
+
+</section>
+
+<footer>
+    <div class="footer-logo">Book<span>Loop.</span></div>
+    <p>Exchange Books. Share Knowledge. Build Connections.</p>
+</footer>
+
+</body>
+</html>

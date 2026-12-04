@@ -1,0 +1,337 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BookSwap | Discover & Exchange Books</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+</head>
+
+<body class="dashboard-page">
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <a href="/" class="brand">
+            <span class="brand-icon">B</span>
+            BOOK Exchange
+        </a>
+
+        <div class="side-menu">
+
+            <span class="menu-label">MENU</span>
+
+            <a href="/" class="side-link active">
+                <span>⌂</span> Home
+            </a>
+
+            <a href="/books" class="side-link">
+                <span>♧</span> Community
+            </a>
+
+            <a href="/books" class="side-link">
+                <span>▤</span> Explore Books
+            </a>
+
+            <a href="/add-book" class="side-link">
+                <span>＋</span> Add a Book
+            </a>
+
+            <span class="menu-label second-label">YOUR SPACE</span>
+
+            <a href="/add-book" class="side-link">
+                <span>♡</span> Share a Book
+            </a>
+
+        </div>
+
+        <!-- SIDEBAR EXCHANGE CARD -->
+        <div class="swap-widget">
+
+            <div class="swap-widget-icon">↔</div>
+
+            <h3>Ready to swap?</h3>
+
+            <p>Give your books a new home and discover your next favourite read.</p>
+
+            <a href="/add-book">Start exchanging →</a>
+
+        </div>
+
+        <div class="sidebar-bottom">
+            <span class="online-dot"></span>
+            Happy reading!
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <button class="mobile-menu" id="sidebarToggle"
+                    aria-label="Open menu">☰</button>
+
+            <div class="location">
+                <span>⌖</span>
+                <span>My Reading Space</span>
+            </div>
+
+            <form action="/" method="GET" class="top-search">
+
+                <span>⌕</span>
+
+                <input
+                    type="text"
+                    name="q"
+                    placeholder="Search books, authors, topics..."
+                    value="{{ search }}"
+                >
+
+                <button type="submit">Search</button>
+
+            </form>
+
+            <a href="/add-book" class="top-add">＋ Add Book</a>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+        <div class="page-content">
+
+            <!-- WELCOME -->
+            <section class="welcome-section">
+
+                <div>
+                    <span class="welcome-tag">WELCOME TO YOUR BOOK COMMUNITY</span>
+
+                    <h1>Discover your next <span>great read.</span></h1>
+
+                    <p>Explore stories, share knowledge and exchange books with fellow readers.</p>
+                </div>
+
+                <a href="/add-book" class="share-button">
+                    ＋ Share a Book
+                </a>
+
+            </section>
+
+
+            <!-- CATEGORIES -->
+            <section class="category-section">
+
+                <div class="section-top">
+                    <h2>Explore categories</h2>
+                    <a href="/books">See all books →</a>
+                </div>
+
+                <div class="category-list">
+
+                    <a href="/books" class="category-chip">All Books</a>
+                    <a href="/?q=Romance" class="category-chip">Romance</a>
+                    <a href="/?q=Fiction" class="category-chip">Fiction</a>
+                    <a href="/?q=Fantasy" class="category-chip">Fantasy</a>
+                    <a href="/?q=Classics" class="category-chip">Classics</a>
+                    <a href="/?q=Biography" class="category-chip">Biography</a>
+                    <a href="/?q=Adventure" class="category-chip">Adventure</a>
+                    <a href="/?q=Mystery" class="category-chip">Mystery</a>
+                    <a href="/?q=Self Help" class="category-chip">Self Help</a>
+                    <a href="/?q=Finance" class="category-chip">Finance</a>
+
+                </div>
+
+            </section>
+
+
+            {% if search %}
+
+            <div class="search-heading">
+                <h2>Search results</h2>
+                <p>Showing books matching "{{ search }}"</p>
+            </div>
+
+            {% endif %}
+
+
+            <!-- RECOMMENDED BOOKS -->
+            <section class="book-section">
+
+                <div class="section-top">
+                    <div>
+                        <h2>Recommended for you</h2>
+                        <p>Books you might love</p>
+                    </div>
+
+                    <a href="/books">See all →</a>
+                </div>
+
+                <div class="book-row">
+
+                    {% for book in books[:7] %}
+
+                    <article class="dashboard-book">
+
+                        <div class="cover-wrap">
+
+                            <img
+                                src="{{ book.image or 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400' }}"
+                                alt="{{ book.title }}"
+                                loading="lazy"
+                                onerror="this.src='https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400'"
+                            >
+
+                            <span class="book-condition">
+                                {{ book.book_condition }}
+                            </span>
+
+                        </div>
+
+                        <h3>{{ book.title }}</h3>
+                        <p>{{ book.author }}</p>
+
+                    </article>
+
+                    {% else %}
+
+                    <div class="empty-books">
+                        <span>📚</span>
+                        <h3>No books available yet</h3>
+                        <p>Be the first to share a book!</p>
+                        <a href="/add-book">Add your first book →</a>
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </section>
+
+
+            <!-- NEW BOOKS -->
+            {% if not search %}
+
+            <section class="book-section">
+
+                <div class="section-top">
+                    <div>
+                        <h2>New books</h2>
+                        <p>Recently added to our community</p>
+                    </div>
+
+                    <a href="/books">See all →</a>
+                </div>
+
+                <div class="book-row">
+
+                    {% for book in books[:7] %}
+
+                    <article class="dashboard-book">
+
+                        <div class="cover-wrap">
+                            <img
+                                src="{{ book.image or 'https://images.unsplash.com/photo-1512820790803-83ca734da794?w=400' }}"
+                                alt="{{ book.title }}"
+                                loading="lazy"
+                                onerror="this.src='https://images.unsplash.com/photo-1512820790803-83ca734da794?w=400'"
+                            >
+                        </div>
+
+                        <h3>{{ book.title }}</h3>
+                        <p>{{ book.author }}</p>
+
+                    </article>
+
+                    {% endfor %}
+
+                </div>
+
+            </section>
+
+
+            <!-- MORE BOOKS -->
+            <section class="book-section">
+
+                <div class="section-top">
+                    <div>
+                        <h2>More to discover</h2>
+                        <p>Find another story to fall in love with</p>
+                    </div>
+
+                    <a href="/books">See all →</a>
+                </div>
+
+                <div class="book-row">
+
+                    {% for book in books %}
+
+                    <article class="dashboard-book">
+
+                        <div class="cover-wrap">
+                            <img
+                                src="{{ book.image or 'https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=400' }}"
+                                alt="{{ book.title }}"
+                                loading="lazy"
+                            >
+                        </div>
+
+                        <h3>{{ book.title }}</h3>
+                        <p>{{ book.author }}</p>
+
+                    </article>
+
+                    {% endfor %}
+
+                </div>
+
+            </section>
+
+            {% endif %}
+
+
+            <!-- BOTTOM BANNER -->
+            <section class="bottom-banner">
+
+                <div>
+                    <span>SHARE THE LOVE OF READING</span>
+                    <h2>Every book deserves another reader.</h2>
+                    <p>Share your old books and discover wonderful new stories.</p>
+
+                    <a href="/add-book">Share your first book →</a>
+                </div>
+
+                <div class="banner-decoration">📚</div>
+
+            </section>
+
+
+            <footer class="dashboard-footer">
+                <p>© 2026 BOOK Exchange. Share Knowledge.</p>
+                <span class="creator-credit">Built by Monika</span>
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

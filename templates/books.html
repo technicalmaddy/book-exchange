@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Explore Books | Book Loop</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="/" class="logo">Book<span>Loop.</span></a>
+
+    <nav class="nav-links">
+        <a href="/">Home</a>
+        <a href="/books">Explore Books</a>
+        <a href="/add-book">Add Book</a>
+    </nav>
+
+    <a href="/add-book" class="nav-button">Add Your Book</a>
+</header>
+
+<section class="books-section">
+
+    <div class="section-heading">
+        <span class="eyebrow">BOOK LOOP COLLECTION</span>
+        <h2>Explore <span>All Books</span></h2>
+        <p>Discover books shared by our readers.</p>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="alert {{ category }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="book-grid">
+
+        {% for book in books %}
+
+        <div class="book-card">
+
+            <div class="book-image">
+
+                {% if book['image'] %}
+                    <img src="{{ book['image'] }}"
+                         alt="{{ book['title'] }}">
+                {% else %}
+                    <div class="book-placeholder">📚</div>
+                {% endif %}
+
+                <span class="condition">
+                    {{ book['book_condition'] }}
+                </span>
+
+            </div>
+
+            <div class="book-info">
+
+                <span class="category">
+                    {{ book['category'] }}
+                </span>
+
+                <h3>{{ book['title'] }}</h3>
+
+                <p>By {{ book['author'] }}</p>
+
+                <p class="description">
+                    {{ book['description'] or 'No description available.' }}
+                </p>
+
+                <a href="/add-book" class="exchange-link">
+                    Share a Book →
+                </a>
+
+            </div>
+
+        </div>
+
+        {% else %}
+
+        <div class="no-books">
+            <h3>No books available yet.</h3>
+            <p>Be the first person to share a book!</p>
+            <a href="/add-book">Add Your First Book</a>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+<footer>
+    <div class="footer-logo">Book<span>Loop.</span></div>
+    <p>Exchange Books. Share Knowledge. Build Connections.</p>
+</footer>
+
+</body>
+</html>
