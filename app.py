@@ -2,15 +2,39 @@
 from flask import Flask, render_template, request, redirect, url_for, flash
 import sqlite3
 import os
+import uuid
+from werkzeug.utils import secure_filename
 
 app = Flask(__name__)
-app.secret_key = "bookloop_secret_key"
 
-# Database location
+app.secret_key = os.environ.get("SECRET_KEY", "bookloop_secret_key")
+
+# Maximum image size: 5 MB
+app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024
+
+# Database
 DATABASE = os.path.join(app.root_path, "database.db")
 
+# Image upload folder
+UPLOAD_FOLDER = os.path.join(app.root_path, "static", "uploads")
+app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
 
-# CONNECT TO DATABASE
+# Allowed image extensions
+ALLOWED_EXTENSIONS = {"jpg", "jpeg", "png", "webp"}
+
+# Create upload folder
+os.makedirs(UPLOAD_FOLDER, exist_ok=True)
+
+
+# CHECK IMAGE FORMAT
+def allowed_file(filename):
+    return (
+        "." in filename
+        and filename.rsplit(".", 1)[1].lower() in ALLOWED_EXTENSIONS
+    )
+
+
+# DATABASE CONNECTION
 def get_db_connection():
     conn = sqlite3.connect(DATABASE)
     conn.row_factory = sqlite3.Row
@@ -34,7 +58,6 @@ def init_db():
         )
     """)
 
-    # Add sample books only when the table is empty
     count = conn.execute(
         "SELECT COUNT(*) FROM books"
     ).fetchone()[0]
@@ -43,22 +66,26 @@ def init_db():
         sample_books = [
             (
                 "The Alchemist", "Paulo Coelho", "Fiction",
-                "Like New", "A wonderful story about following your dreams.",
+                "Like New",
+                "A wonderful story about following your dreams.",
                 "https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=500"
             ),
             (
                 "Atomic Habits", "James Clear", "Self Help",
-                "Good", "Learn how small habits create big changes.",
+                "Good",
+                "Learn how small habits create big changes.",
                 "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=500"
             ),
             (
                 "Rich Dad Poor Dad", "Robert Kiyosaki", "Finance",
-                "Like New", "A book about financial education.",
+                "Like New",
+                "A book about financial education.",
                 "https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=500"
             ),
             (
                 "Ikigai", "Hector Garcia", "Lifestyle",
-                "Good", "Discover your reason for being.",
+                "Good",
+                "Discover your reason for being.",
                 "https://images.unsplash.com/photo-1519682337058-a94d519337bc?w=500"
             )
         ]
@@ -76,6 +103,7 @@ def init_db():
 # HOMEPAGE
 @app.route("/")
 def home():
+
     search = request.args.get("q", "").strip()
 
     conn = get_db_connection()
@@ -94,8 +122,7 @@ def home():
         )).fetchall()
     else:
         books = conn.execute("""
-            SELECT * FROM books
-            ORDER BY id DESC
+            SELECT * FROM books ORDER BY id DESC
         """).fetchall()
 
     conn.close()
@@ -107,7 +134,7 @@ def home():
     )
 
 
-# ADD BOOK PAGE
+# ADD BOOK
 @app.route("/add-book", methods=["GET", "POST"])
 def add_book():
 
@@ -118,31 +145,81 @@ def add_book():
         category = request.form.get("category", "").strip()
         book_condition = request.form.get("condition", "").strip()
         description = request.form.get("description", "").strip()
-        image = request.form.get("image", "").strip()
 
+        image_file = request.files.get("image")
+        image_path = ""
+
+        # Check required fields
         if not title or not author or not category or not book_condition:
             flash("Please fill in all required fields.", "error")
-            return render_template("add_book.html")
+            return redirect(url_for("add_book"))
 
+        # Handle uploaded image
+        if image_file and image_file.filename:
+
+            if not allowed_file(image_file.filename):
+                flash(
+                    "Please upload a JPG, JPEG, PNG or WEBP image.",
+                    "error"
+                )
+                return redirect(url_for("add_book"))
+
+            original_name = secure_filename(image_file.filename)
+
+            if not original_name or "." not in original_name:
+                flash("Invalid image filename.", "error")
+                return redirect(url_for("add_book"))
+
+            extension = original_name.rsplit(".", 1)[1].lower()
+
+            # Generate unique filename
+            filename = f"{uuid.uuid4().hex}.{extension}"
+
+            save_path = os.path.join(
+                app.config["UPLOAD_FOLDER"],
+                filename
+            )
+
+            try:
+                image_file.save(save_path)
+            except OSError:
+                app.logger.exception("Image upload failed")
+                flash("Could not save the image. Please try again.", "error")
+                return redirect(url_for("add_book"))
+
+            # Save relative image path in database
+            image_path = f"uploads/{filename}"
+
+        # Save book details in database
         conn = get_db_connection()
 
-        conn.execute("""
-            INSERT INTO books
-            (title, author, category, book_condition, description, image)
-            VALUES (?, ?, ?, ?, ?, ?)
-        """, (
-            title,
-            author,
-            category,
-            book_condition,
-            description,
-            image
-        ))
+        try:
+            conn.execute("""
+                INSERT INTO books
+                (title, author, category, book_condition, description, image)
+                VALUES (?, ?, ?, ?, ?, ?)
+            """, (
+                title,
+                author,
+                category,
+                book_condition,
+                description,
+                image_path
+            ))
 
-        conn.commit()
-        conn.close()
+            conn.commit()
+
+        except sqlite3.Error:
+            conn.rollback()
+            app.logger.exception("Could not add book to database")
+            flash("Could not add your book. Please try again.", "error")
+            return redirect(url_for("add_book"))
+
+        finally:
+            conn.close()
 
         flash("Your book has been added successfully!", "success")
+
         return redirect(url_for("books"))
 
     return render_template("add_book.html")
@@ -151,6 +228,7 @@ def add_book():
 # ALL BOOKS PAGE
 @app.route("/books")
 def books():
+
     conn = get_db_connection()
 
     all_books = conn.execute("""
@@ -164,8 +242,19 @@ def books():
         books=all_books
     )
 
+
+# IMAGE TOO LARGE ERROR
+@app.errorhandler(413)
+def file_too_large(error):
+
+    flash("Image is too large. Maximum size is 5 MB.", "error")
+
+    return redirect(url_for("add_book"))
+
+
+# INITIALIZE DATABASE
 init_db()
+
 
 if __name__ == "__main__":
     app.run(debug=True)
-    

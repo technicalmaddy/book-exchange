@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>BookSwap | Discover & Exchange Books</title>
+    <title>BOOK Exchange | Discover & Exchange Books</title>
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='style.css') }}">
@@ -18,6 +18,18 @@
 </head>
 
 <body class="dashboard-page">
+
+{% macro book_image(book, fallback) %}
+    {% if book.image %}
+        {% if book.image.startswith('http') %}
+            {{ book.image }}
+        {% else %}
+            {{ url_for('static', filename=book.image) }}
+        {% endif %}
+    {% else %}
+        {{ fallback }}
+    {% endif %}
+{% endmacro %}
 
 <div class="dashboard">
 
@@ -57,7 +69,6 @@
 
         </div>
 
-        <!-- SIDEBAR EXCHANGE CARD -->
         <div class="swap-widget">
 
             <div class="swap-widget-icon">↔</div>
@@ -84,7 +95,8 @@
         <!-- TOPBAR -->
         <header class="topbar">
 
-            <button class="mobile-menu" id="sidebarToggle"
+            <button class="mobile-menu"
+                    id="sidebarToggle"
                     aria-label="Open menu">☰</button>
 
             <div class="location">
@@ -159,6 +171,7 @@
             </section>
 
 
+            <!-- SEARCH HEADING -->
             {% if search %}
 
             <div class="search-heading">
@@ -174,7 +187,14 @@
 
                 <div class="section-top">
                     <div>
-                        <h2>Recommended for you</h2>
+                        <h2>
+                            {% if search %}
+                                Search results
+                            {% else %}
+                                Recommended for you
+                            {% endif %}
+                        </h2>
+
                         <p>Books you might love</p>
                     </div>
 
@@ -190,10 +210,10 @@
                         <div class="cover-wrap">
 
                             <img
-                                src="{{ book.image or 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400' }}"
+                                src="{{ book_image(book, 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400') }}"
                                 alt="{{ book.title }}"
                                 loading="lazy"
-                                onerror="this.src='https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400'"
+                                onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400';"
                             >
 
                             <span class="book-condition">
@@ -244,18 +264,24 @@
                     <article class="dashboard-book">
 
                         <div class="cover-wrap">
+
                             <img
-                                src="{{ book.image or 'https://images.unsplash.com/photo-1512820790803-83ca734da794?w=400' }}"
+                                src="{{ book_image(book, 'https://images.unsplash.com/photo-1512820790803-83ca734da794?w=400') }}"
                                 alt="{{ book.title }}"
                                 loading="lazy"
-                                onerror="this.src='https://images.unsplash.com/photo-1512820790803-83ca734da794?w=400'"
+                                onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1512820790803-83ca734da794?w=400';"
                             >
+
                         </div>
 
                         <h3>{{ book.title }}</h3>
                         <p>{{ book.author }}</p>
 
                     </article>
+
+                    {% else %}
+
+                    <p>No new books available.</p>
 
                     {% endfor %}
 
@@ -283,17 +309,24 @@
                     <article class="dashboard-book">
 
                         <div class="cover-wrap">
+
                             <img
-                                src="{{ book.image or 'https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=400' }}"
+                                src="{{ book_image(book, 'https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=400') }}"
                                 alt="{{ book.title }}"
                                 loading="lazy"
+                                onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=400';"
                             >
+
                         </div>
 
                         <h3>{{ book.title }}</h3>
                         <p>{{ book.author }}</p>
 
                     </article>
+
+                    {% else %}
+
+                    <p>No more books to discover.</p>
 
                     {% endfor %}
 
@@ -320,9 +353,10 @@
             </section>
 
 
+            <!-- FOOTER -->
             <footer class="dashboard-footer">
                 <p>© 2026 BOOK Exchange. Share Knowledge.</p>
-                <span class="creator-credit">Built by Monika</span>
+                <span class="creator-credit">MADE with ❤️ | Built by Monika.</span>
             </footer>
 
         </div>

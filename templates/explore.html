@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore Books | BOOK Exchange</title>
+  <link rel="stylesheet" href="pages.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a href="index.html" class="logo"><b>B</b><span>BOOK<br>Exchange</span></a>
+    <p class="label">MENU</p>
+    <nav>
+      <a href="index.html">⌂ &nbsp; Home</a>
+      <a href="#">♧ &nbsp; Community</a>
+      <a href="explore.html" class="active">▤ &nbsp; Explore Books</a>
+      <a href="add-book.html">＋ &nbsp; Add a Book</a>
+    </nav>
+    <p class="label">YOUR SPACE</p>
+    <nav>
+      <a href="add-book.html">♡ &nbsp; Share a Book</a>
+    </nav>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <span class="pill">⌖ My Reading Space</span>
+      <form class="search" action="explore.html">
+        <input type="search" name="q" placeholder="Search books, authors, topics...">
+        <button class="btn">Search</button>
+      </form>
+      <a href="add-book.html" class="btn">+ Add Book</a>
+    </header>
+
+    <main class="content">
+      <p class="eyebrow">BOOK EXCHANGE COLLECTION</p>
+      <h1>Explore all <span>books.</span></h1>
+      <p class="sub">Discover books shared by our readers.</p>
+      <div class="chips"><button class="active">All Books</button><button>Romance</button><button>Fiction</button><button>Fantasy</button><button>Classics</button><button>Biography</button><button>Adventure</button><button>Mystery</button><button>Self Help</button><button>Finance</button></div>
+      <div class="grid">
+        <article class="card" data-category="Self Help">
+          <div class="cover"><span>Ikigai</span><small>Good</small></div>
+          <h3>Ikigai</h3>
+          <p>Hector Garcia · Self Help</p>
+        </article>
+        <article class="card" data-category="Finance">
+          <div class="cover"><span>Rich Dad Poor Dad</span><small>Like New</small></div>
+          <h3>Rich Dad Poor Dad</h3>
+          <p>Robert Kiyosaki · Finance</p>
+        </article>
+        <article class="card" data-category="Self Help">
+          <div class="cover"><span>Atomic Habits</span><small>Good</small></div>
+          <h3>Atomic Habits</h3>
+          <p>James Clear · Self Help</p>
+        </article>
+        <article class="card" data-category="Fiction">
+          <div class="cover"><span>The Alchemist</span><small>Like New</small></div>
+          <h3>The Alchemist</h3>
+          <p>Paulo Coelho · Fiction</p>
+        </article>
+      </div>
+      <p class="sub" id="empty" hidden>No books found.</p>
+
+      <script>
+        const cards = document.querySelectorAll('.card');
+        const chips = document.querySelectorAll('.chips button');
+        const input = document.querySelector('.search input');
+        let category = 'All Books';
+        input.value = new URLSearchParams(location.search).get('q') || '';
+
+        function filter() {
+          const q = input.value.toLowerCase();
+          let shown = 0;
+          cards.forEach(card => {
+            const ok = (category === 'All Books' || card.dataset.category === category)
+              && card.textContent.toLowerCase().includes(q);
+            card.hidden = !ok;
+            if (ok) shown++;
+          });
+          document.getElementById('empty').hidden = shown > 0;
+        }
+        chips.forEach(chip => chip.addEventListener('click', () => {
+          chips.forEach(c => c.classList.remove('active'));
+          chip.classList.add('active');
+          category = chip.textContent;
+          filter();
+        }));
+        input.addEventListener('input', filter);
+        filter();
+      </script>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,95 +1,173 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Explore Books | Book Loop</title>
 
+    <meta name="description"
+          content="Explore books shared by readers on Book Loop. Discover books and share knowledge.">
+
     <link rel="stylesheet"
-    href="{{ url_for('static', filename='style.css') }}">
+          href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 <body>
 
+<!-- NAVBAR -->
 <header class="navbar">
-    <a href="/" class="logo">Book<span>Loop.</span></a>
+
+    <a href="/" class="logo">
+        Book<span>Loop.</span>
+    </a>
 
     <nav class="nav-links">
         <a href="/">Home</a>
-        <a href="/books">Explore Books</a>
+        <a href="/books" aria-current="page">Explore Books</a>
         <a href="/add-book">Add Book</a>
     </nav>
 
-    <a href="/add-book" class="nav-button">Add Your Book</a>
+    <a href="/add-book" class="nav-button">
+        Add Your Book
+    </a>
+
 </header>
 
+
+<!-- BOOK COLLECTION -->
 <section class="books-section">
 
     <div class="section-heading">
-        <span class="eyebrow">BOOK LOOP COLLECTION</span>
-        <h2>Explore <span>All Books</span></h2>
-        <p>Discover books shared by our readers.</p>
+
+        <span class="eyebrow">
+            BOOK LOOP COLLECTION
+        </span>
+
+        <h2>
+            Explore <span>All Books</span>
+        </h2>
+
+        <p>
+            Discover books shared by our readers.
+        </p>
+
     </div>
 
+
+    <!-- FLASH MESSAGES -->
     {% with messages = get_flashed_messages(with_categories=true) %}
+
         {% for category, message in messages %}
-            <div class="alert {{ category }}">
+
+            <div class="alert {{ category }}" role="status">
                 {{ message }}
             </div>
+
         {% endfor %}
+
     {% endwith %}
 
+
+    <!-- BOOK GRID -->
     <div class="book-grid">
 
         {% for book in books %}
 
-        <div class="book-card">
+        <article class="book-card">
 
+            <!-- BOOK IMAGE -->
             <div class="book-image">
 
                 {% if book['image'] %}
-                    <img src="{{ book['image'] }}"
-                         alt="{{ book['title'] }}">
+
+                    {% if book['image'].startswith('http') %}
+
+                        <img
+                            src="{{ book['image'] }}"
+                            alt="Cover of {{ book['title'] }}"
+                            loading="lazy"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                        >
+
+                    {% else %}
+
+                        <img
+                            src="{{ url_for('static', filename=book['image']) }}"
+                            alt="Cover of {{ book['title'] }}"
+                            loading="lazy"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                        >
+
+                    {% endif %}
+
+                    <div class="book-placeholder" style="display:none;">
+                        📚
+                    </div>
+
                 {% else %}
-                    <div class="book-placeholder">📚</div>
+
+                    <div class="book-placeholder">
+                        📚
+                    </div>
+
                 {% endif %}
 
+
+                <!-- BOOK CONDITION -->
                 <span class="condition">
                     {{ book['book_condition'] }}
                 </span>
 
             </div>
 
+
+            <!-- BOOK DETAILS -->
             <div class="book-info">
 
                 <span class="category">
                     {{ book['category'] }}
                 </span>
 
-                <h3>{{ book['title'] }}</h3>
+                <h3>
+                    {{ book['title'] }}
+                </h3>
 
-                <p>By {{ book['author'] }}</p>
+                <p class="book-author">
+                    By {{ book['author'] }}
+                </p>
 
                 <p class="description">
                     {{ book['description'] or 'No description available.' }}
                 </p>
 
-                <a href="/add-book" class="exchange-link">
+                <a href="{{ url_for('add_book') }}"
+                   class="exchange-link">
                     Share a Book →
                 </a>
 
             </div>
 
-        </div>
+        </article>
+
 
         {% else %}
 
+        <!-- EMPTY COLLECTION -->
         <div class="no-books">
+
             <h3>No books available yet.</h3>
-            <p>Be the first person to share a book!</p>
-            <a href="/add-book">Add Your First Book</a>
+
+            <p>
+                Be the first person to share a book!
+            </p>
+
+            <a href="{{ url_for('add_book') }}">
+                Add Your First Book
+            </a>
+
         </div>
 
         {% endfor %}
@@ -98,9 +176,22 @@
 
 </section>
 
+
+<!-- FOOTER -->
 <footer>
-    <div class="footer-logo">Book<span>Loop.</span></div>
-    <p>Exchange Books. Share Knowledge. Build Connections.</p>
+
+    <div class="footer-logo">
+        Book<span>Loop.</span>
+    </div>
+
+    <p>
+        Exchange Books. Share Knowledge. Build Connections.
+    </p>
+
+    <p>
+        MADE with love, Built by Monika ❤️
+    </p>
+
 </footer>
 
 </body>

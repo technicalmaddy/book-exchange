@@ -1,8 +1,50 @@
 
-/* ADD BOOK FORM */
+/* =========================================
+   BOOKSWAP - ROYAL BLUE, LAVENDER & CREAM
+   Complete Main Stylesheet
+   ========================================= */
+
+/* COLOUR VARIABLES */
+
+:root {
+    --primary: #244C87;
+    --primary-dark: #193968;
+    --secondary: #6C8FD5;
+    --lavender: #DCD6F7;
+    --light-lavender: #F0EDFC;
+    --cream: #F7F5EF;
+    --white: #FFFFFF;
+    --coral: #F08A72;
+    --dark-text: #172B4D;
+    --normal-text: #596981;
+    --muted-text: #8995A8;
+    --border: #E3E7F0;
+}
+
+/* =========================================
+   GENERAL STYLES
+   ========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--dark-text);
+}
+
+a {
+    text-decoration: none;
+}
+
+/* =========================================
+   ADD BOOK FORM
+   ========================================= */
 
 .form-section {
-    background: #eff6ff;
+    background: var(--cream);
     min-height: 85vh;
     padding: 55px 20px;
 }
@@ -11,9 +53,10 @@
     max-width: 650px;
     margin: auto;
     padding: 35px;
-    background: white;
-    border-radius: 12px;
-    box-shadow: 0 5px 25px rgba(0,0,0,0.06);
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(36, 76, 135, 0.08);
 }
 
 .form-heading {
@@ -24,14 +67,15 @@
 .form-heading h1 {
     font-size: 35px;
     margin: 12px 0;
+    color: var(--dark-text);
 }
 
 .form-heading h1 span {
-    color: #2563eb;
+    color: var(--primary);
 }
 
 .form-heading p {
-    color: #64748b;
+    color: var(--muted-text);
     font-size: 14px;
 }
 
@@ -44,7 +88,7 @@
 .form-container label {
     font-size: 14px;
     font-weight: 600;
-    color: #334155;
+    color: var(--dark-text);
     margin-top: 10px;
 }
 
@@ -53,19 +97,21 @@
 .form-container textarea {
     width: 100%;
     padding: 13px;
-    border: 1px solid #cbd5e1;
-    border-radius: 7px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
     font-size: 14px;
     font-family: inherit;
     outline: none;
-    background: white;
+    background: var(--white);
+    color: var(--dark-text);
+    transition: 0.2s;
 }
 
 .form-container input:focus,
 .form-container select:focus,
 .form-container textarea:focus {
-    border-color: #2563eb;
-    box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+    border-color: var(--secondary);
+    box-shadow: 0 0 0 3px rgba(108, 143, 213, 0.18);
 }
 
 .form-container textarea {
@@ -73,50 +119,59 @@
 }
 
 .submit-button {
-    background: #2563eb;
-    color: white;
+    background: var(--primary);
+    color: var(--white);
     border: none;
     padding: 15px;
-    border-radius: 7px;
+    border-radius: 9px;
     font-size: 15px;
     font-weight: 700;
     cursor: pointer;
     margin-top: 18px;
+    transition: 0.25s;
 }
 
 .submit-button:hover {
-    background: #1d4ed8;
+    background: var(--primary-dark);
+    transform: translateY(-2px);
 }
 
 .back-link {
     display: block;
     text-align: center;
     margin-top: 22px;
-    color: #2563eb;
-    text-decoration: none;
+    color: var(--primary);
     font-size: 14px;
 }
 
-/* ALERT MESSAGES */
+.back-link:hover {
+    color: var(--secondary);
+}
+
+/* =========================================
+   ALERT MESSAGES
+   ========================================= */
 
 .alert {
     padding: 13px;
     margin-bottom: 18px;
-    border-radius: 7px;
+    border-radius: 9px;
     font-size: 14px;
 }
 
 .alert.success {
-    background: #dcfce7;
-    color: #166534;
+    background: #E9F4EE;
+    color: #276344;
 }
 
 .alert.error {
-    background: #fee2e2;
-    color: #991b1b;
+    background: #FCEAE7;
+    color: #A13E35;
 }
 
-/* BOOK DESCRIPTION */
+/* =========================================
+   BOOK INFORMATION
+   ========================================= */
 
 .book-info .description {
     margin-top: 12px;
@@ -129,30 +184,19 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #dbeafe;
+    background: var(--lavender);
+    color: var(--primary);
     font-size: 55px;
 }
 
-/* MOBILE FORM */
-
-@media (max-width: 600px) {
-    .form-container {
-        padding: 22px;
-    }
-
-    .form-heading h1 {
-        font-size: 29px;
-    }
-}
-
 /* =========================================
-   BOOKSWAP MODERN DASHBOARD HOMEPAGE
+   DASHBOARD
    ========================================= */
 
 body.dashboard-page {
     margin: 0;
-    background: #f8faf7;
-    color: #24382e;
+    background: var(--cream);
+    color: var(--dark-text);
     font-family: 'DM Sans', sans-serif;
 }
 
@@ -176,8 +220,8 @@ body.dashboard-page {
     position: fixed;
     top: 0;
     left: 0;
-    background: #ffffff;
-    border-right: 1px solid #edf0eb;
+    background: var(--white);
+    border-right: 1px solid var(--border);
     padding: 28px 18px;
     display: flex;
     flex-direction: column;
@@ -190,13 +234,13 @@ body.dashboard-page {
     gap: 10px;
     font-size: 22px;
     font-weight: 800;
-    color: #194b35;
+    color: var(--primary);
     margin-bottom: 55px;
     padding-left: 7px;
 }
 
 .brand-icon {
-    background: #194b35;
+    background: var(--primary);
     color: white;
     width: 34px;
     height: 34px;
@@ -216,7 +260,7 @@ body.dashboard-page {
     font-size: 10px;
     letter-spacing: 1.4px;
     font-weight: 700;
-    color: #a1aaa2;
+    color: var(--muted-text);
     padding: 0 12px;
     margin-bottom: 8px;
 }
@@ -231,7 +275,7 @@ body.dashboard-page {
     gap: 13px;
     padding: 13px 14px;
     border-radius: 12px;
-    color: #59675e;
+    color: var(--normal-text);
     font-size: 13px;
     font-weight: 600;
     transition: 0.25s;
@@ -243,12 +287,12 @@ body.dashboard-page {
 
 .side-link:hover,
 .side-link.active {
-    background: #e6f1e9;
-    color: #194b35;
+    background: var(--light-lavender);
+    color: var(--primary);
 }
 
 .swap-widget {
-    background: #f0f6f0;
+    background: var(--light-lavender);
     padding: 17px;
     border-radius: 15px;
     margin-top: auto;
@@ -257,8 +301,8 @@ body.dashboard-page {
 .swap-widget-icon {
     width: 34px;
     height: 34px;
-    background: #d9e9dc;
-    color: #194b35;
+    background: var(--lavender);
+    color: var(--primary);
     border-radius: 10px;
     display: grid;
     place-items: center;
@@ -268,18 +312,18 @@ body.dashboard-page {
 .swap-widget h3 {
     font-size: 14px;
     margin: 13px 0 7px;
-    color: #234a36;
+    color: var(--primary);
 }
 
 .swap-widget p {
     font-size: 11px;
     line-height: 1.7;
-    color: #748178;
+    color: var(--muted-text);
 }
 
 .swap-widget a {
     display: inline-block;
-    color: #194b35;
+    color: var(--primary);
     font-size: 11px;
     font-weight: 800;
     margin-top: 8px;
@@ -287,7 +331,7 @@ body.dashboard-page {
 
 .sidebar-bottom {
     font-size: 11px;
-    color: #839087;
+    color: var(--muted-text);
     padding: 20px 5px 0;
 }
 
@@ -295,7 +339,7 @@ body.dashboard-page {
     display: inline-block;
     width: 8px;
     height: 8px;
-    background: #64a77a;
+    background: var(--coral);
     border-radius: 50%;
     margin-right: 6px;
 }
@@ -307,12 +351,12 @@ body.dashboard-page {
     min-height: 100vh;
 }
 
-/* TOPBAR */
+/* TOP NAVIGATION */
 
 .topbar {
     height: 76px;
-    background: #ffffff;
-    border-bottom: 1px solid #edf0eb;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -324,11 +368,11 @@ body.dashboard-page {
 }
 
 .location {
-    background: #eaf3ed;
+    background: var(--light-lavender);
     padding: 11px 16px;
     border-radius: 30px;
     font-size: 12px;
-    color: #345c45;
+    color: var(--primary);
     white-space: nowrap;
 }
 
@@ -341,15 +385,15 @@ body.dashboard-page {
     max-width: 500px;
     display: flex;
     align-items: center;
-    background: #f0f5f0;
-    border: 1px solid #e5ede6;
+    background: #F7F8FC;
+    border: 1px solid var(--border);
     border-radius: 30px;
     padding: 5px 8px 5px 17px;
 }
 
 .top-search > span {
     font-size: 22px;
-    color: #718778;
+    color: var(--secondary);
 }
 
 .top-search input {
@@ -360,12 +404,12 @@ body.dashboard-page {
     padding: 9px 12px;
     font-family: inherit;
     font-size: 12px;
-    color: #34483a;
+    color: var(--dark-text);
 }
 
 .top-search button {
     border: none;
-    background: #194b35;
+    background: var(--primary);
     color: white;
     padding: 9px 16px;
     border-radius: 22px;
@@ -374,14 +418,23 @@ body.dashboard-page {
     font-weight: 700;
 }
 
+.top-search button:hover {
+    background: var(--primary-dark);
+}
+
 .top-add {
     color: white;
-    background: #194b35;
+    background: var(--primary);
     padding: 12px 17px;
     border-radius: 25px;
     font-size: 12px;
     font-weight: 700;
     white-space: nowrap;
+    transition: 0.25s;
+}
+
+.top-add:hover {
+    background: var(--primary-dark);
 }
 
 .mobile-menu {
@@ -396,7 +449,7 @@ body.dashboard-page {
     margin: auto;
 }
 
-/* WELCOME */
+/* WELCOME SECTION */
 
 .welcome-section {
     display: flex;
@@ -407,7 +460,7 @@ body.dashboard-page {
 }
 
 .welcome-tag {
-    color: #7c9985;
+    color: var(--secondary);
     font-size: 10px;
     letter-spacing: 1.6px;
     font-weight: 800;
@@ -416,24 +469,24 @@ body.dashboard-page {
 .welcome-section h1 {
     font-size: clamp(25px, 3vw, 36px);
     line-height: 1.25;
-    color: #234532;
+    color: var(--dark-text);
     margin: 12px 0;
     font-weight: 800;
     letter-spacing: -1px;
 }
 
 .welcome-section h1 span {
-    color: #80a58a;
+    color: var(--primary);
 }
 
 .welcome-section p {
-    color: #89948b;
+    color: var(--muted-text);
     font-size: 13px;
     line-height: 1.7;
 }
 
 .share-button {
-    background: #194b35;
+    background: var(--primary);
     color: white;
     padding: 14px 20px;
     border-radius: 10px;
@@ -443,9 +496,8 @@ body.dashboard-page {
     transition: 0.25s;
 }
 
-.share-button:hover,
-.top-add:hover {
-    background: #286747;
+.share-button:hover {
+    background: var(--primary-dark);
 }
 
 /* CATEGORIES */
@@ -464,20 +516,20 @@ body.dashboard-page {
 
 .section-top h2 {
     font-size: 16px;
-    color: #2b3f32;
+    color: var(--dark-text);
     margin: 0 0 5px;
     font-weight: 800;
 }
 
 .section-top p {
     font-size: 11px;
-    color: #9aa49c;
+    color: var(--muted-text);
     margin: 0;
 }
 
 .section-top > a {
     font-size: 11px;
-    color: #688873;
+    color: var(--primary);
     font-weight: 700;
     white-space: nowrap;
 }
@@ -489,9 +541,9 @@ body.dashboard-page {
 }
 
 .category-chip {
-    border: 1px solid #dce6dd;
+    border: 1px solid var(--border);
     background: white;
-    color: #66746a;
+    color: var(--primary);
     border-radius: 25px;
     padding: 8px 15px;
     font-size: 11px;
@@ -499,9 +551,9 @@ body.dashboard-page {
 }
 
 .category-chip:hover {
-    background: #194b35;
+    background: var(--primary);
     color: white;
-    border-color: #194b35;
+    border-color: var(--primary);
 }
 
 /* BOOK SECTIONS */
@@ -531,9 +583,9 @@ body.dashboard-page {
     width: 100%;
     height: 170px;
     overflow: hidden;
-    background: #e9eee8;
+    background: var(--lavender);
     border-radius: 5px;
-    box-shadow: 0 3px 9px rgba(30, 60, 40, 0.09);
+    box-shadow: 0 3px 9px rgba(30, 50, 90, 0.09);
 }
 
 .cover-wrap img {
@@ -547,8 +599,8 @@ body.dashboard-page {
     position: absolute;
     bottom: 7px;
     left: 6px;
-    background: rgba(255,255,255,0.92);
-    color: #31583e;
+    background: rgba(255,255,255,0.94);
+    color: var(--primary);
     border-radius: 5px;
     padding: 4px 6px;
     font-size: 8px;
@@ -559,7 +611,7 @@ body.dashboard-page {
     font-size: 11px;
     line-height: 1.5;
     margin: 10px 0 3px;
-    color: #34483a;
+    color: var(--dark-text);
     font-weight: 700;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -567,7 +619,7 @@ body.dashboard-page {
 
 .dashboard-book > p {
     font-size: 10px;
-    color: #929c94;
+    color: var(--muted-text);
     margin: 0;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -589,16 +641,16 @@ body.dashboard-page {
 }
 
 .empty-books h3 {
-    color: #294d36;
+    color: var(--primary);
 }
 
 .empty-books p {
-    color: #89948b;
+    color: var(--muted-text);
     font-size: 12px;
 }
 
 .empty-books a {
-    color: #194b35;
+    color: var(--primary);
     font-weight: 700;
     font-size: 12px;
 }
@@ -608,18 +660,18 @@ body.dashboard-page {
 }
 
 .search-heading h2 {
-    color: #294d36;
+    color: var(--primary);
 }
 
 .search-heading p {
-    color: #89948b;
+    color: var(--muted-text);
     font-size: 12px;
 }
 
 /* BOTTOM BANNER */
 
 .bottom-banner {
-    background: #eaf2e9;
+    background: #EAE5FA;
     border-radius: 18px;
     padding: 30px 35px;
     margin-top: 50px;
@@ -630,26 +682,26 @@ body.dashboard-page {
 }
 
 .bottom-banner span {
-    color: #7c9985;
+    color: var(--primary);
     font-size: 10px;
     font-weight: 800;
     letter-spacing: 1.3px;
 }
 
 .bottom-banner h2 {
-    color: #244c35;
+    color: var(--dark-text);
     font-size: 22px;
     margin: 10px 0;
 }
 
 .bottom-banner p {
     font-size: 12px;
-    color: #718378;
+    color: var(--muted-text);
 }
 
 .bottom-banner a {
     display: inline-block;
-    background: #194b35;
+    background: var(--primary);
     color: white;
     padding: 11px 16px;
     border-radius: 8px;
@@ -658,19 +710,35 @@ body.dashboard-page {
     margin-top: 8px;
 }
 
+.bottom-banner a:hover {
+    background: var(--primary-dark);
+}
+
 .banner-decoration {
     font-size: 75px;
     padding: 10px 35px;
 }
 
+/* FOOTER */
+
 .dashboard-footer {
     padding: 25px 0 5px;
     text-align: center;
-    color: #a0aaa1;
+    color: var(--muted-text);
     font-size: 10px;
 }
 
-/* RESPONSIVE DESIGN */
+.creator-credit {
+    display: block;
+    margin-top: 7px;
+    font-size: 10px;
+    color: var(--secondary);
+    letter-spacing: 0.5px;
+}
+
+/* =========================================
+   TABLET RESPONSIVE DESIGN
+   ========================================= */
 
 @media (max-width: 1100px) {
 
@@ -690,6 +758,10 @@ body.dashboard-page {
         padding: 0 25px;
     }
 }
+
+/* =========================================
+   MOBILE RESPONSIVE DESIGN
+   ========================================= */
 
 @media (max-width: 700px) {
 
@@ -718,8 +790,8 @@ body.dashboard-page {
     .mobile-menu {
         display: block;
         border: none;
-        background: #eaf3ed;
-        color: #194b35;
+        background: var(--light-lavender);
+        color: var(--primary);
         border-radius: 8px;
         padding: 9px 12px;
         font-size: 18px;
@@ -791,7 +863,17 @@ body.dashboard-page {
         font-size: 40px;
         padding: 5px;
     }
+
+    .form-container {
+        padding: 22px;
+    }
+
+    .form-heading h1 {
+        font-size: 29px;
+    }
 }
+
+/* SMALL MOBILE */
 
 @media (max-width: 380px) {
 
@@ -802,63 +884,4 @@ body.dashboard-page {
     .cover-wrap {
         height: 180px;
     }
-}
-
-/* ROYAL BLUE BRAND THEME */
-
-:root {
-    --primary-color: #244C87;
-    --secondary-color: #EAF2FC;
-    --background-color: #F7F9FC;
-    --text-color: #263A56;
-}
-
-body.dashboard-page {
-    background: #F7F9FC;
-}
-
-.top-add,
-.share-button,
-.top-search button,
-.bottom-banner a,
-.swap-widget-icon,
-.brand-icon {
-    background: #244C87 !important;
-}
-
-.side-link.active,
-.side-link:hover {
-    background: #EAF2FC !important;
-    color: #244C87 !important;
-}
-
-.category-chip:hover {
-    background: #244C87 !important;
-    border-color: #244C87 !important;
-    color: white !important;
-}
-
-.brand,
-.swap-widget h3,
-.swap-widget a,
-.welcome-section h1,
-.bottom-banner h2 {
-    color: #244C87;
-}
-
-.bottom-banner,
-.swap-widget {
-    background: #EAF2FC;
-}
-
-.online-dot {
-    background: #3978C7;
-}
-
-.creator-credit {
-    display: block;
-    margin-top: 7px;
-    font-size: 10px;
-    color: #8294AA;
-    letter-spacing: 0.5px;
 }
