@@ -62,35 +62,65 @@ h1 span { color: #83a48d; }
   .form-card > * { grid-column: 1 / -1; }
 }
 
-/* EXPLORE BOOKS PAGE - SMALLER BOOK COVERS */
 
-.grid .card .cover {
+/* EXPLORE BOOKS - PROFESSIONAL BOOK DISPLAY */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 180px));
+    gap: 28px;
+    align-items: start;
+}
+
+.grid .card {
     width: 100%;
-    height: 210px;
+    max-width: 180px;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.grid .cover {
+    position: relative;
+    width: 100%;
+    height: 220px;
     overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 12px;
+    background: #f0edf9;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
 }
 
-.grid .card .cover img {
+.grid .cover img {
     width: 100%;
     height: 100%;
     object-fit: contain;
     display: block;
 }
 
-/* Keep book cards neat */
-.grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(170px, 200px));
-    gap: 25px;
-    align-items: start;
+.grid .card h3 {
+    font-size: 14px;
+    margin: 12px 0 5px;
 }
 
-.grid .card {
-    width: 100%;
-    overflow: hidden;
-    border-radius: 14px;
+.grid .card p {
+    font-size: 12px;
+    color: #8a8fa0;
+}
+
+/* Mobile book layout */
+@media (max-width: 700px) {
+    .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .grid .card {
+        max-width: 100%;
+    }
+
+    .grid .cover {
+        height: 200px;
+    }
 }
