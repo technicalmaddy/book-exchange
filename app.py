@@ -1,32 +1,61 @@
 
-from flask import Flask, render_template, request, redirect, url_for, flash
-import sqlite3
 import os
-import uuid
+
+import cloudinary
+import cloudinary.uploader
+import psycopg
+
+from flask import Flask, render_template, request, redirect, url_for, flash
+from psycopg.rows import dict_row
 from werkzeug.utils import secure_filename
+
+
+# --------------------------------------------------
+# FLASK CONFIGURATION
+# --------------------------------------------------
 
 app = Flask(__name__)
 
-app.secret_key = os.environ.get("SECRET_KEY", "bookloop_secret_key")
+app.secret_key = os.environ.get(
+    "SECRET_KEY",
+    "book_exchange_secret_key"
+)
 
-# Maximum image size: 5 MB
 app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024
 
-# Database
-DATABASE = os.path.join(app.root_path, "database.db")
+DATABASE_URL = os.environ.get("DATABASE_URL")
 
-# Image upload folder
-UPLOAD_FOLDER = os.path.join(app.root_path, "static", "uploads")
-app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
 
-# Allowed image extensions
+# --------------------------------------------------
+# CLOUDINARY CONFIGURATION
+# --------------------------------------------------
+
+CLOUDINARY_CLOUD_NAME = os.environ.get("CLOUDINARY_CLOUD_NAME")
+CLOUDINARY_API_KEY = os.environ.get("CLOUDINARY_API_KEY")
+CLOUDINARY_API_SECRET = os.environ.get("CLOUDINARY_API_SECRET")
+
+CLOUDINARY_CONFIGURED = all([
+    CLOUDINARY_CLOUD_NAME,
+    CLOUDINARY_API_KEY,
+    CLOUDINARY_API_SECRET
+])
+
+if CLOUDINARY_CONFIGURED:
+    cloudinary.config(
+        cloud_name=CLOUDINARY_CLOUD_NAME,
+        api_key=CLOUDINARY_API_KEY,
+        api_secret=CLOUDINARY_API_SECRET,
+        secure=True
+    )
+
+
+# --------------------------------------------------
+# IMAGE CONFIGURATION
+# --------------------------------------------------
+
 ALLOWED_EXTENSIONS = {"jpg", "jpeg", "png", "webp"}
 
-# Create upload folder
-os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
-
-# CHECK IMAGE FORMAT
 def allowed_file(filename):
     return (
         "." in filename
@@ -34,61 +63,64 @@ def allowed_file(filename):
     )
 
 
+# --------------------------------------------------
 # DATABASE CONNECTION
+# --------------------------------------------------
+
 def get_db_connection():
-    conn = sqlite3.connect(DATABASE)
-    conn.row_factory = sqlite3.Row
-    return conn
 
-
-# CREATE DATABASE TABLE
-def init_db():
-    conn = get_db_connection()
-
-    conn.execute("""
-        CREATE TABLE IF NOT EXISTS books (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            title TEXT NOT NULL,
-            author TEXT NOT NULL,
-            category TEXT NOT NULL,
-            book_condition TEXT NOT NULL,
-            description TEXT,
-            image TEXT,
-            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    if not DATABASE_URL:
+        raise RuntimeError(
+            "DATABASE_URL is missing from Render environment variables."
         )
-    """)
 
-    count = conn.execute(
-        "SELECT COUNT(*) FROM books"
-    ).fetchone()[0]
+    return psycopg.connect(
+        DATABASE_URL,
+        sslmode="require",
+        row_factory=dict_row
+    )
 
-    if count == 0:
-        sample_books = [
-            (
-                "The Alchemist", "Paulo Coelho", "Fiction",
-                "Like New",
-                "A wonderful story about following your dreams.",
-                "https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=500"
-            ),
-            (
-                "Atomic Habits", "James Clear", "Self Help",
-                "Good",
-                "Learn how small habits create big changes.",
-                "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=500"
-            ),
-            (
-                "Rich Dad Poor Dad", "Robert Kiyosaki", "Finance",
-                "Like New",
-                "A book about financial education.",
-                "https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=500"
-            ),
-            (
-                "Ikigai", "Hector Garcia", "Lifestyle",
-                "Good",
-                "Discover your reason for being.",
-                "https://images.unsplash.com/photo-1519682337058-a94d519337bc?w=500"
-            )
-        ]
+
+# --------------------------------------------------
+# DATABASE INITIALIZATION
+# --------------------------------------------------
+
+def init_db():
+
+    sample_books = [
+        (
+            "The Alchemist",
+            "Paulo Coelho",
+            "Fiction",
+            "Like New",
+            "A wonderful story about following your dreams.",
+            "https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=500"
+        ),
+        (
+            "Atomic Habits",
+            "James Clear",
+            "Self Help",
+            "Good",
+            "Learn how small habits create big changes.",
+            "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=500"
+        ),
+        (
+            "Rich Dad Poor Dad",
+            "Robert Kiyosaki",
+            "Finance",
+            "Like New",
+            "A book about financial education.",
+            "https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=500"
+        ),
+        (
+            "Ikigai",
+            "Hector Garcia",
+            "Lifestyle",
+            "Good",
+            "Discover your reason for being.",
+            "https://images.unsplash.com/photo-1519682337058-a94d519337bc?w=500"
+        )
+    ]
 
     with get_db_connection() as conn:
 
@@ -110,53 +142,61 @@ def init_db():
             FROM public.books
         """).fetchone()["total"]
 
-        # Insert sample books only when the table is empty.
-        # Existing book records will never be overwritten.
+        # Insert sample books only if the table is empty.
+        # Never delete or overwrite existing book records.
         if count == 0:
 
-            conn.executemany("""
-                INSERT INTO public.books
-                (
-                    title,
-                    author,
-                    category,
-                    book_condition,
-                    description,
-                    image
-                )
-                VALUES (%s, %s, %s, %s, %s, %s)
-            """, sample_books)
+            with conn.cursor() as cur:
 
-    conn.commit()
-    conn.close()
+                cur.executemany("""
+                    INSERT INTO public.books
+                    (
+                        title,
+                        author,
+                        category,
+                        book_condition,
+                        description,
+                        image
+                    )
+                    VALUES (%s, %s, %s, %s, %s, %s)
+                """, sample_books)
+
+    app.logger.info("Supabase database initialized successfully.")
 
 
+# --------------------------------------------------
 # HOMEPAGE
+# --------------------------------------------------
+
 @app.route("/")
 def home():
 
     search = request.args.get("q", "").strip()
 
-    conn = get_db_connection()
+    with get_db_connection() as conn:
 
-    if search:
-        books = conn.execute("""
-            SELECT * FROM books
-            WHERE title LIKE ?
-            OR author LIKE ?
-            OR category LIKE ?
-            ORDER BY id DESC
-        """, (
-            f"%{search}%",
-            f"%{search}%",
-            f"%{search}%"
-        )).fetchall()
-    else:
-        books = conn.execute("""
-            SELECT * FROM books ORDER BY id DESC
-        """).fetchall()
+        if search:
 
-    conn.close()
+            books = conn.execute("""
+                SELECT *
+                FROM public.books
+                WHERE title ILIKE %s
+                   OR author ILIKE %s
+                   OR category ILIKE %s
+                ORDER BY id DESC
+            """, (
+                f"%{search}%",
+                f"%{search}%",
+                f"%{search}%"
+            )).fetchall()
+
+        else:
+
+            books = conn.execute("""
+                SELECT *
+                FROM public.books
+                ORDER BY id DESC
+            """).fetchall()
 
     return render_template(
         "index.html",
@@ -165,7 +205,10 @@ def home():
     )
 
 
+# --------------------------------------------------
 # ADD BOOK
+# --------------------------------------------------
+
 @app.route("/add-book", methods=["GET", "POST"])
 def add_book():
 
@@ -178,95 +221,116 @@ def add_book():
         description = request.form.get("description", "").strip()
 
         image_file = request.files.get("image")
-        image_path = ""
+        image_url = ""
 
-        # Check required fields
+        # Validate required fields.
         if not title or not author or not category or not book_condition:
+
             flash("Please fill in all required fields.", "error")
             return redirect(url_for("add_book"))
 
-        # Handle uploaded image
+        # Validate and upload cover image.
         if image_file and image_file.filename:
 
-            if not allowed_file(image_file.filename):
+            original_name = secure_filename(image_file.filename)
+
+            if not original_name or not allowed_file(original_name):
+
                 flash(
                     "Please upload a JPG, JPEG, PNG or WEBP image.",
                     "error"
                 )
                 return redirect(url_for("add_book"))
 
-            original_name = secure_filename(image_file.filename)
+            if not CLOUDINARY_CONFIGURED:
 
-            if not original_name or "." not in original_name:
-                flash("Invalid image filename.", "error")
+                flash(
+                    "Cloudinary image storage is not configured.",
+                    "error"
+                )
                 return redirect(url_for("add_book"))
-
-            extension = original_name.rsplit(".", 1)[1].lower()
-
-            # Generate unique filename
-            filename = f"{uuid.uuid4().hex}.{extension}"
-
-            save_path = os.path.join(
-                app.config["UPLOAD_FOLDER"],
-                filename
-            )
 
             try:
-                image_file.save(save_path)
-            except OSError:
-                app.logger.exception("Image upload failed")
-                flash("Could not save the image. Please try again.", "error")
+
+                upload_result = cloudinary.uploader.upload(
+                    image_file,
+                    folder="book_exchange/covers",
+                    resource_type="image"
+                )
+
+                image_url = upload_result["secure_url"]
+
+            except Exception:
+
+                app.logger.exception("Cloudinary image upload failed.")
+
+                flash(
+                    "Image upload failed. Please try again.",
+                    "error"
+                )
                 return redirect(url_for("add_book"))
 
-            # Save relative image path in database
-            image_path = f"uploads/{filename}"
-
-        # Save book details in database
-        conn = get_db_connection()
-
+        # Save book details to Supabase.
         try:
-            conn.execute("""
-                INSERT INTO books
-                (title, author, category, book_condition, description, image)
-                VALUES (?, ?, ?, ?, ?, ?)
-            """, (
-                title,
-                author,
-                category,
-                book_condition,
-                description,
-                image_path
-            ))
 
-            conn.commit()
+            with get_db_connection() as conn:
 
-        except sqlite3.Error:
-            conn.rollback()
-            app.logger.exception("Could not add book to database")
-            flash("Could not add your book. Please try again.", "error")
+                conn.execute("""
+                    INSERT INTO public.books
+                    (
+                        title,
+                        author,
+                        category,
+                        book_condition,
+                        description,
+                        image
+                    )
+                    VALUES (%s, %s, %s, %s, %s, %s)
+                """, (
+                    title,
+                    author,
+                    category,
+                    book_condition,
+                    description,
+                    image_url
+                ))
+
+        except Exception:
+
+            app.logger.exception(
+                "Could not save book to Supabase."
+            )
+
+            flash(
+                "Could not add your book. Please try again.",
+                "error"
+            )
             return redirect(url_for("add_book"))
 
-        finally:
-            conn.close()
-
-        flash("Your book has been added successfully!", "success")
+        flash(
+            "Your book has been added successfully!",
+            "success"
+        )
 
         return redirect(url_for("books"))
 
     return render_template("add_book.html")
 
 
-# ALL BOOKS PAGE
+# --------------------------------------------------
+# EXPLORE ALL BOOKS
+# --------------------------------------------------
+
 @app.route("/books")
 def books():
 
-    conn = get_db_connection()
+    with get_db_connection() as conn:
 
-    all_books = conn.execute("""
-        SELECT * FROM books ORDER BY id DESC
-    """).fetchall()
-
-    conn.close()
+        all_books = conn.execute("""
+            SELECT *
+            FROM public.books
+            ORDER BY id DESC
+        """).fetchall()
 
     return render_template(
         "books.html",
@@ -274,18 +338,31 @@ def books():
     )
 
 
-# IMAGE TOO LARGE ERROR
+# --------------------------------------------------
+# IMAGE SIZE ERROR
+# --------------------------------------------------
+
 @app.errorhandler(413)
 def file_too_large(error):
 
-    flash("Image is too large. Maximum size is 5 MB.", "error")
+    flash(
+        "Image is too large. Maximum size is 5 MB.",
+        "error"
+    )
 
     return redirect(url_for("add_book"))
 
 
+# --------------------------------------------------
 # INITIALIZE DATABASE
+# --------------------------------------------------
+
 init_db()
 
+
+# --------------------------------------------------
+# RUN APPLICATION
+# --------------------------------------------------
 
 if __name__ == "__main__":
     app.run(debug=True)
