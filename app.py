@@ -90,10 +90,11 @@ def init_db():
             )
         ]
 
-        conn.executemany("""
+    with conn.cursor()as cur:
+        cur.executemany("""
             INSERT INTO books
             (title, author, category, book_condition, description, image)
-            VALUES (?, ?, ?, ?, ?, ?)
+            VALUES (%s, %s, %s, %s, %s, %s)
         """, sample_books)
 
     conn.commit()
