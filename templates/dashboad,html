@@ -1,0 +1,87 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="user-dashboard">
+
+    <div class="dashboard-header">
+        <div>
+            <p class="dashboard-label">PERSONAL DASHBOARD</p>
+            <h1>Hello, {{ session.get('user_name', 'Reader') }}! 👋</h1>
+            <p>Welcome to your BOOK Exchange account.</p>
+        </div>
+
+        <a href="{{ url_for('add_book') }}" class="dashboard-add-btn">
+            + Add New Book
+        </a>
+    </div>
+
+    <div class="dashboard-stats">
+        <div class="dashboard-stat-card">
+            <h2>{{ books|length }}</h2>
+            <p>Books Shared</p>
+        </div>
+
+        <div class="dashboard-stat-card">
+            <h2>📚</h2>
+            <p>Your Book Collection</p>
+        </div>
+    </div>
+
+    <div class="dashboard-section">
+        <h2>My Books</h2>
+        <p>Books you have shared with the community.</p>
+
+        {% if books %}
+
+        <div class="my-books-grid">
+
+            {% for book in books %}
+
+            <div class="my-book-card">
+
+                {% if book.image %}
+                <img src="{{ book.image }}" alt="{{ book.title }}">
+                {% else %}
+                <div class="no-book-image">📖</div>
+                {% endif %}
+
+                <div class="my-book-info">
+                    <h3>{{ book.title }}</h3>
+                    <p>By {{ book.author }}</p>
+                    <span>{{ book.category }}</span>
+                    <p class="book-condition">
+                        Condition: {{ book.book_condition }}
+                    </p>
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+
+        <div class="empty-dashboard">
+            <h3>You haven't shared any books yet.</h3>
+            <p>Start sharing your books with other readers!</p>
+            <a href="{{ url_for('add_book') }}">Share Your First Book</a>
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    <div class="dashboard-actions">
+        <a href="{{ url_for('books') }}">Explore All Books</a>
+
+        <form method="POST" action="{{ url_for('logout') }}">
+            <button type="submit">Logout</button>
+        </form>
+    </div>
+
+</div>
+
+{% endblock %}

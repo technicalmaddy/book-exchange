@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}BOOK Exchange{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='page.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+</head>
+
+<body class="dashboard-page">
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <a href="/" class="brand">
+            <span class="brand-icon">B</span>
+            BOOK Exchange
+        </a>
+
+        <div class="side-menu">
+
+            <span class="menu-label">MENU</span>
+
+            <a href="/" class="side-link">
+                <span>⌂</span> Home
+            </a>
+
+            <a href="/books" class="side-link">
+                <span>♧</span> Community
+            </a>
+
+            <a href="/books" class="side-link">
+                <span>▤</span> Explore Books
+            </a>
+
+            {% if session.get('user_id') %}
+            <a href="/add-book" class="side-link">
+                <span>＋</span> Add a Book
+            </a>
+            {% else %}
+            <a href="/login" class="side-link">
+                <span>＋</span> Login to Add
+            </a>
+            {% endif %}
+
+            <span class="menu-label second-label">YOUR SPACE</span>
+
+            {% if session.get('user_id') %}
+
+                {% if session.get('role') == 'admin' %}
+                <a href="{{ url_for('admin_dashboard') }}" class="side-link">
+                    <span>♛</span> Admin Dashboard
+                </a>
+                {% else %}
+                <a href="{{ url_for('dashboard') }}" class="side-link">
+                    <span>♡</span> My Dashboard
+                </a>
+                {% endif %}
+
+                <form method="POST" action="{{ url_for('logout') }}">
+                    <button type="submit" class="side-link">
+                        <span>↪</span> Logout
+                    </button>
+                </form>
+
+            {% else %}
+
+                <a href="/signup" class="side-link">
+                    <span>＋</span> Create Account
+                </a>
+
+                <a href="/login" class="side-link">
+                    <span>→</span> Login
+                </a>
+
+            {% endif %}
+
+        </div>
+
+        <div class="swap-widget">
+            <div class="swap-widget-icon">↔</div>
+
+            <h3>Ready to swap?</h3>
+
+            <p>Give your books a new home and discover your next favourite read.</p>
+
+            <a href="/add-book">Start exchanging →</a>
+        </div>
+
+        <div class="sidebar-bottom">
+            <span class="online-dot"></span>
+            Happy reading!
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <button class="mobile-menu"
+                    id="sidebarToggle"
+                    aria-label="Open menu">☰</button>
+
+            <div class="location">
+                <span>⌖</span>
+                <span>My Reading Space</span>
+            </div>
+
+            <form action="/" method="GET" class="top-search">
+
+                <span>⌕</span>
+
+                <input
+                    type="text"
+                    name="q"
+                    placeholder="Search books, authors, topics..."
+                    value="{{ request.args.get('q', '') }}"
+                >
+
+                <button type="submit">Search</button>
+
+            </form>
+
+            {% if session.get('user_id') %}
+                <a href="/add-book" class="top-add">＋ Add Book</a>
+            {% else %}
+                <a href="/login" class="top-add">Login</a>
+            {% endif %}
+
+        </header>
+
+
+        <!-- FLASH MESSAGES -->
+        <div class="page-content">
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="flash-message {{ category }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <!-- PAGE CONTENT -->
+            {% block content %}
+            {% endblock %}
+
+            <!-- FOOTER -->
+            <footer class="dashboard-footer">
+                <p>© 2026 BOOK Exchange. Share Knowledge.</p>
+                <span class="creator-credit">
+                    MADE with ❤️ | Built by Monika.
+                </span>
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

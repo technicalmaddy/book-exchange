@@ -1,0 +1,90 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="user-dashboard admin-dashboard">
+
+    <div class="dashboard-header">
+        <div>
+            <p class="dashboard-label">BOOK EXCHANGE · ADMIN PANEL</p>
+            <h1>Welcome, Administrator! 👑</h1>
+            <p>Manage your BOOK Exchange platform.</p>
+        </div>
+
+        <form method="POST" action="{{ url_for('logout') }}">
+            <button class="admin-logout-btn" type="submit">
+                Logout
+            </button>
+        </form>
+    </div>
+
+    <!-- ADMIN STATISTICS -->
+
+    <div class="dashboard-stats">
+
+        <div class="dashboard-stat-card">
+            <h2>{{ total_books }}</h2>
+            <p>Total Books</p>
+        </div>
+
+        <div class="dashboard-stat-card">
+            <h2>{{ total_users }}</h2>
+            <p>Registered Users</p>
+        </div>
+
+    </div>
+
+    <!-- RECENT BOOKS -->
+
+    <div class="dashboard-section">
+
+        <h2>Recently Added Books</h2>
+        <p>Latest books shared on the platform.</p>
+
+        {% if recent_books %}
+
+        <div class="my-books-grid">
+
+            {% for book in recent_books %}
+
+            <div class="my-book-card">
+
+                {% if book.image %}
+                <img src="{{ book.image }}" alt="{{ book.title }}">
+                {% else %}
+                <div class="no-book-image">📖</div>
+                {% endif %}
+
+                <div class="my-book-info">
+                    <h3>{{ book.title }}</h3>
+                    <p>By {{ book.author }}</p>
+                    <span>{{ book.category }}</span>
+                    <p>Condition: {{ book.book_condition }}</p>
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+
+        <div class="empty-dashboard">
+            <h3>No books have been added yet.</h3>
+            <p>Books added by users will appear here.</p>
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    <div class="dashboard-actions">
+        <a href="{{ url_for('home') }}">Visit Homepage</a>
+        <a href="{{ url_for('books') }}">Explore All Books</a>
+    </div>
+
+</div>
+
+{% endblock %}

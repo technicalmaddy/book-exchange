@@ -124,3 +124,266 @@ h1 span { color: #83a48d; }
         height: 200px;
     }
 }
+
+/* BOOK Exchange Authentication Pages */
+
+.auth-container {
+    min-height: 75vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 20px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 440px;
+    background: #fffdf7;
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 10px 35px rgba(35, 30, 90, 0.10);
+}
+
+.auth-logo {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 18px;
+    border-radius: 16px;
+    background: #30218f;
+    color: white;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.auth-card h1 {
+    text-align: center;
+    color: #30218f;
+    margin-bottom: 8px;
+}
+
+.auth-card > p {
+    text-align: center;
+    color: #77718b;
+    margin-bottom: 25px;
+}
+
+.auth-card form label {
+    display: block;
+    margin: 14px 0 7px;
+    color: #30218f;
+    font-weight: 600;
+}
+
+.auth-card form input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ded9ef;
+    border-radius: 10px;
+    box-sizing: border-box;
+    outline: none;
+}
+
+.auth-card form input:focus {
+    border-color: #5946c8;
+}
+
+.auth-card form button {
+    width: 100%;
+    margin-top: 22px;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: #30218f;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.auth-card form button:hover {
+    background: #4935b4;
+}
+
+.auth-card .auth-switch {
+    margin-top: 22px;
+    margin-bottom: 0;
+}
+
+.auth-switch a {
+    color: #4935b4;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* PERSONAL USER DASHBOARD */
+
+.user-dashboard {
+    padding: 35px;
+    color: #30218f;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.dashboard-label {
+    color: #8a78c9;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.dashboard-header h1 {
+    margin: 8px 0;
+}
+
+.dashboard-add-btn,
+.empty-dashboard a {
+    background: #30218f;
+    color: white;
+    padding: 13px 20px;
+    border-radius: 10px;
+    text-decoration: none;
+}
+
+.dashboard-stats {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 35px;
+}
+
+.dashboard-stat-card {
+    background: #f0edff;
+    padding: 22px;
+    border-radius: 15px;
+    min-width: 150px;
+}
+
+.dashboard-stat-card h2 {
+    font-size: 28px;
+    margin: 0 0 8px;
+}
+
+.dashboard-section {
+    margin-top: 25px;
+}
+
+.my-books-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 22px;
+    margin-top: 22px;
+}
+
+.my-book-card {
+    background: #fffdf7;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(35, 30, 90, 0.08);
+}
+
+.my-book-card img,
+.no-book-image {
+    width: 100%;
+    height: 210px;
+    object-fit: contain;
+    background: #f0edff;
+}
+
+.no-book-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 50px;
+}
+
+.my-book-info {
+    padding: 15px;
+}
+
+.my-book-info h3 {
+    margin: 0 0 8px;
+}
+
+.my-book-info p {
+    color: #77718b;
+}
+
+.my-book-info span {
+    background: #eee9ff;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.empty-dashboard {
+    background: #f7f4ff;
+    padding: 35px;
+    text-align: center;
+    border-radius: 15px;
+    margin-top: 20px;
+}
+
+.dashboard-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.dashboard-actions a {
+    color: #4935b4;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.dashboard-actions button {
+    background: #30218f;
+    color: white;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    .user-dashboard {
+        padding: 18px;
+    }
+}
+
+/* ADMIN DASHBOARD */
+
+.admin-dashboard .dashboard-label {
+    color: #a18adf;
+}
+
+.admin-logout-btn {
+    background: #30218f;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.admin-dashboard .dashboard-stat-card {
+    border-left: 4px solid #5946c8;
+}
+
+.admin-dashboard .dashboard-section {
+    background: #fffdf7;
+    padding: 25px;
+    border-radius: 18px;
+}
