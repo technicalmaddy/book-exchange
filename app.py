@@ -95,41 +95,6 @@ def get_db_connection():
 
 def init_db():
 
-    sample_books = [
-        (
-            "The Alchemist",
-            "Paulo Coelho",
-            "Fiction",
-            "Like New",
-            "A wonderful story about following your dreams.",
-            "https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=500"
-        ),
-        (
-            "Atomic Habits",
-            "James Clear",
-            "Self Help",
-            "Good",
-            "Learn how small habits create big changes.",
-            "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=500"
-        ),
-        (
-            "Rich Dad Poor Dad",
-            "Robert Kiyosaki",
-            "Finance",
-            "Like New",
-            "A book about financial education.",
-            "https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=500"
-        ),
-        (
-            "Ikigai",
-            "Hector Garcia",
-            "Lifestyle",
-            "Good",
-            "Discover your reason for being.",
-            "https://images.unsplash.com/photo-1519682337058-a94d519337bc?w=500"
-        )
-    ]
-
     with get_db_connection() as conn:
 
         conn.execute("""
@@ -145,31 +110,9 @@ def init_db():
             )
         """)
 
-        count = conn.execute("""
-            SELECT COUNT(*) AS total
-            FROM public.books
-        """).fetchone()["total"]
-
-        # Insert sample books only if the table is empty.
-        # Never delete or overwrite existing book records.
-        if count == 0:
-
-            with conn.cursor() as cur:
-
-                cur.executemany("""
-                    INSERT INTO public.books
-                    (
-                        title,
-                        author,
-                        category,
-                        book_condition,
-                        description,
-                        image
-                    )
-                    VALUES (%s, %s, %s, %s, %s, %s)
-                """, sample_books)
-
-    app.logger.info("Supabase database initialized successfully.")
+    app.logger.info(
+        "Supabase database initialized successfully."
+    )
 
 
 # --------------------------------------------------
@@ -234,7 +177,10 @@ def add_book():
         # Validate required fields.
         if not title or not author or not category or not book_condition:
 
-            flash("Please fill in all required fields.", "error")
+            flash(
+                "Please fill in all required fields.",
+                "error"
+            )
             return redirect(url_for("add_book"))
 
         # Validate and upload cover image.
@@ -270,7 +216,9 @@ def add_book():
 
             except Exception:
 
-                app.logger.exception("Cloudinary image upload failed.")
+                app.logger.exception(
+                    "Cloudinary image upload failed."
+                )
 
                 flash(
                     "Image upload failed. Please try again.",
