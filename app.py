@@ -30,9 +30,17 @@ DATABASE_URL = os.environ.get("DATABASE_URL")
 # CLOUDINARY CONFIGURATION
 # --------------------------------------------------
 
-CLOUDINARY_CLOUD_NAME = os.environ.get("CLOUDINARY_CLOUD_NAME")
-CLOUDINARY_API_KEY = os.environ.get("CLOUDINARY_API_KEY")
-CLOUDINARY_API_SECRET = os.environ.get("CLOUDINARY_API_SECRET")
+CLOUDINARY_CLOUD_NAME = os.environ.get(
+    "CLOUDINARY_CLOUD_NAME", ""
+).strip()
+
+CLOUDINARY_API_KEY = os.environ.get(
+    "CLOUDINARY_API_KEY", ""
+).strip()
+
+CLOUDINARY_API_SECRET = os.environ.get(
+    "CLOUDINARY_API_SECRET", ""
+).strip()
 
 CLOUDINARY_CONFIGURED = all([
     CLOUDINARY_CLOUD_NAME,

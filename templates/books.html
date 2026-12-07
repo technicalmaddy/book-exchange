@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -5,193 +6,246 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Explore Books | Book Loop</title>
+    <title>Explore Books | BOOK Exchange</title>
 
     <meta name="description"
-          content="Explore books shared by readers on Book Loop. Discover books and share knowledge.">
+          content="Explore books shared by readers on BOOK Exchange.">
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
 </head>
 
-<body>
+<body class="dashboard-page">
 
-<!-- NAVBAR -->
-<header class="navbar">
+<div class="dashboard">
 
-    <a href="/" class="logo">
-        Book<span>Loop.</span>
-    </a>
+    <!-- SAME HOMEPAGE SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
 
-    <nav class="nav-links">
-        <a href="/">Home</a>
-        <a href="/books" aria-current="page">Explore Books</a>
-        <a href="/add-book">Add Book</a>
-    </nav>
+        <a href="/" class="brand">
+            <span class="brand-icon">B</span>
+            BOOK Exchange
+        </a>
 
-    <a href="/add-book" class="nav-button">
-        Add Your Book
-    </a>
+        <div class="side-menu">
 
-</header>
+            <span class="menu-label">MENU</span>
 
+            <a href="/" class="side-link">
+                <span>⌂</span> Home
+            </a>
 
-<!-- BOOK COLLECTION -->
-<section class="books-section">
+            <a href="/books" class="side-link active">
+                <span>♧</span> Community
+            </a>
 
-    <div class="section-heading">
+            <a href="/books" class="side-link active">
+                <span>▤</span> Explore Books
+            </a>
 
-        <span class="eyebrow">
-            BOOK LOOP COLLECTION
-        </span>
+            <a href="/add-book" class="side-link">
+                <span>＋</span> Add a Book
+            </a>
 
-        <h2>
-            Explore <span>All Books</span>
-        </h2>
+            <span class="menu-label second-label">YOUR SPACE</span>
 
-        <p>
-            Discover books shared by our readers.
-        </p>
-
-    </div>
-
-
-    <!-- FLASH MESSAGES -->
-    {% with messages = get_flashed_messages(with_categories=true) %}
-
-        {% for category, message in messages %}
-
-            <div class="alert {{ category }}" role="status">
-                {{ message }}
-            </div>
-
-        {% endfor %}
-
-    {% endwith %}
-
-
-    <!-- BOOK GRID -->
-    <div class="book-grid">
-
-        {% for book in books %}
-
-        <article class="book-card">
-
-            <!-- BOOK IMAGE -->
-            <div class="book-image">
-
-                {% if book['image'] %}
-
-                    {% if book['image'].startswith('http') %}
-
-                        <img
-                            src="{{ book['image'] }}"
-                            alt="Cover of {{ book['title'] }}"
-                            loading="lazy"
-                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                        >
-
-                    {% else %}
-
-                        <img
-                            src="{{ url_for('static', filename=book['image']) }}"
-                            alt="Cover of {{ book['title'] }}"
-                            loading="lazy"
-                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                        >
-
-                    {% endif %}
-
-                    <div class="book-placeholder" style="display:none;">
-                        📚
-                    </div>
-
-                {% else %}
-
-                    <div class="book-placeholder">
-                        📚
-                    </div>
-
-                {% endif %}
-
-
-                <!-- BOOK CONDITION -->
-                <span class="condition">
-                    {{ book['book_condition'] }}
-                </span>
-
-            </div>
-
-
-            <!-- BOOK DETAILS -->
-            <div class="book-info">
-
-                <span class="category">
-                    {{ book['category'] }}
-                </span>
-
-                <h3>
-                    {{ book['title'] }}
-                </h3>
-
-                <p class="book-author">
-                    By {{ book['author'] }}
-                </p>
-
-                <p class="description">
-                    {{ book['description'] or 'No description available.' }}
-                </p>
-
-                <a href="{{ url_for('add_book') }}"
-                   class="exchange-link">
-                    Share a Book →
-                </a>
-
-            </div>
-
-        </article>
-
-
-        {% else %}
-
-        <!-- EMPTY COLLECTION -->
-        <div class="no-books">
-
-            <h3>No books available yet.</h3>
-
-            <p>
-                Be the first person to share a book!
-            </p>
-
-            <a href="{{ url_for('add_book') }}">
-                Add Your First Book
+            <a href="/add-book" class="side-link">
+                <span>♡</span> Share a Book
             </a>
 
         </div>
 
-        {% endfor %}
+        <div class="swap-widget">
+            <div class="swap-widget-icon">↔</div>
+            <h3>Ready to swap?</h3>
+            <p>Give your books a new home and discover your next favourite read.</p>
+            <a href="/add-book">Start exchanging →</a>
+        </div>
 
-    </div>
+        <div class="sidebar-bottom">
+            <span class="online-dot"></span>
+            Happy reading!
+        </div>
 
-</section>
+    </aside>
 
 
-<!-- FOOTER -->
-<footer>
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
 
-    <div class="footer-logo">
-        Book<span>Loop.</span>
-    </div>
+        <!-- TOPBAR -->
+        <header class="topbar">
 
-    <p>
-        Exchange Books. Share Knowledge. Build Connections.
-    </p>
+            <button class="mobile-menu"
+                    id="sidebarToggle"
+                    aria-label="Open menu">☰</button>
 
-    <p>
-        MADE with love, Built by Monika ❤️
-    </p>
+            <div class="location">
+                <span>⌖</span>
+                <span>My Reading Space</span>
+            </div>
 
-</footer>
+            <form action="/" method="GET" class="top-search">
+                <span>⌕</span>
+                <input type="text"
+                       name="q"
+                       placeholder="Search books, authors, topics...">
+                <button type="submit">Search</button>
+            </form>
+
+            <a href="/add-book" class="top-add">＋ Add Book</a>
+
+        </header>
+
+
+        <!-- EXPLORE CONTENT -->
+        <div class="page-content">
+
+            <section class="explore-heading">
+
+                <span class="welcome-tag">BOOK EXCHANGE COLLECTION</span>
+
+                <h1>Explore all <span>books.</span></h1>
+
+                <p>Discover books shared by our readers.</p>
+
+            </section>
+
+
+            <!-- FLASH MESSAGES -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="alert {{ category }}" role="status">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endwith %}
+
+
+            <!-- CATEGORY FILTERS -->
+            <div class="category-list explore-categories">
+
+                <a href="/books" class="category-chip">All Books</a>
+                <a href="/books?q=Romance" class="category-chip">Romance</a>
+                <a href="/books?q=Fiction" class="category-chip">Fiction</a>
+                <a href="/books?q=Fantasy" class="category-chip">Fantasy</a>
+                <a href="/books?q=Classics" class="category-chip">Classics</a>
+                <a href="/books?q=Biography" class="category-chip">Biography</a>
+                <a href="/books?q=Adventure" class="category-chip">Adventure</a>
+                <a href="/books?q=Mystery" class="category-chip">Mystery</a>
+                <a href="/books?q=Self%20Help" class="category-chip">Self Help</a>
+                <a href="/books?q=Finance" class="category-chip">Finance</a>
+
+            </div>
+
+
+            <!-- BOOK COLLECTION -->
+            <div class="explore-grid">
+
+                {% for book in books %}
+
+                <article class="explore-card">
+
+                    <div class="explore-image">
+
+                        {% if book['image'] %}
+
+                            {% if book['image'].startswith('http') %}
+
+                                <img
+                                    src="{{ book['image'] }}"
+                                    alt="Cover of {{ book['title'] }}"
+                                    loading="lazy"
+                                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                                >
+
+                            {% else %}
+
+                                <img
+                                    src="{{ url_for('static', filename=book['image']) }}"
+                                    alt="Cover of {{ book['title'] }}"
+                                    loading="lazy"
+                                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                                >
+
+                            {% endif %}
+
+                            <div class="explore-placeholder" style="display:none;">
+                                📚
+                            </div>
+
+                        {% else %}
+
+                            <div class="explore-placeholder">
+                                📚
+                            </div>
+
+                        {% endif %}
+
+                        <span class="condition">
+                            {{ book['book_condition'] }}
+                        </span>
+
+                    </div>
+
+
+                    <div class="explore-info">
+
+                        <span class="explore-category">
+                            {{ book['category'] }}
+                        </span>
+
+                        <h3>{{ book['title'] }}</h3>
+
+                        <p class="explore-author">
+                            By {{ book['author'] }}
+                        </p>
+
+                        <p class="explore-description">
+                            {{ book['description'] or 'No description available.' }}
+                        </p>
+
+                        <a href="/add-book" class="exchange-link">
+                            Share a Book →
+                        </a>
+
+                    </div>
+
+                </article>
+
+                {% else %}
+
+                <div class="no-explore-books">
+                    <span>📚</span>
+                    <h3>No books available yet.</h3>
+                    <p>Be the first person to share a book!</p>
+                    <a href="/add-book">Add Your First Book →</a>
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+
+            <!-- FOOTER -->
+            <footer class="dashboard-footer">
+                <p>© 2026 BOOK Exchange. Share Knowledge.</p>
+                <span class="creator-credit">MADE with ❤️ | Built by Monika.</span>
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
 
 </body>
 </html>

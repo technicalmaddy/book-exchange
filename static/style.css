@@ -885,3 +885,249 @@ body.dashboard-page {
         height: 180px;
     }
 }
+
+/* =========================================
+   ADD BOOK + EXPLORE PAGE DASHBOARD STYLES
+   ========================================= */
+
+/* Keep the homepage sidebar design on every page */
+
+.dashboard-page .sidebar {
+    width: 225px;
+}
+
+/* Add Book page */
+
+.dashboard-page .form-section {
+    background: transparent;
+    min-height: auto;
+    padding: 10px 0 25px;
+}
+
+.dashboard-page .form-container {
+    max-width: 760px;
+    padding: 38px;
+}
+
+.dashboard-page .form-heading h1 {
+    font-size: 30px;
+    line-height: 1.35;
+}
+
+.dashboard-page .form-note {
+    color: var(--muted-text);
+    font-size: 12px;
+    line-height: 1.6;
+    margin-top: 0;
+}
+
+.dashboard-page #imagePreviewContainer {
+    background: var(--light-lavender);
+    padding: 15px;
+    border-radius: 12px;
+}
+
+.dashboard-page #imagePreviewContainer button {
+    border: none;
+    background: var(--primary);
+    color: white;
+    padding: 9px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Explore page heading */
+
+.explore-heading {
+    margin-bottom: 28px;
+}
+
+.explore-heading h1 {
+    color: var(--dark-text);
+    font-size: clamp(27px, 3vw, 36px);
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin: 12px 0;
+}
+
+.explore-heading h1 span {
+    color: var(--primary);
+}
+
+.explore-heading p {
+    color: var(--muted-text);
+    font-size: 13px;
+}
+
+.explore-categories {
+    margin-bottom: 30px;
+}
+
+/* Explore book cards */
+
+.explore-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.explore-card {
+    min-width: 0;
+    overflow: hidden;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.explore-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(36, 76, 135, 0.10);
+}
+
+.explore-image {
+    height: 250px;
+    position: relative;
+    overflow: hidden;
+    background: var(--light-lavender);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.explore-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 10px;
+    display: block;
+}
+
+.explore-placeholder {
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    font-size: 55px;
+    color: var(--primary);
+    background: var(--lavender);
+}
+
+.explore-image .condition {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    background: rgba(255,255,255,0.95);
+    color: var(--primary);
+    padding: 6px 10px;
+    border-radius: 7px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.explore-info {
+    padding: 16px;
+}
+
+.explore-category {
+    color: var(--secondary);
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+}
+
+.explore-info h3 {
+    color: var(--dark-text);
+    font-size: 15px;
+    margin: 9px 0 5px;
+    line-height: 1.4;
+}
+
+.explore-author {
+    color: var(--muted-text);
+    font-size: 11px;
+}
+
+.explore-description {
+    color: var(--normal-text);
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 12px 0;
+}
+
+.exchange-link {
+    display: inline-block;
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 800;
+    margin-top: 8px;
+}
+
+.exchange-link:hover {
+    color: var(--secondary);
+}
+
+.no-explore-books {
+    grid-column: 1 / -1;
+    background: white;
+    border-radius: 15px;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.no-explore-books > span {
+    font-size: 40px;
+}
+
+.no-explore-books h3 {
+    color: var(--primary);
+}
+
+.no-explore-books p {
+    color: var(--muted-text);
+    font-size: 13px;
+}
+
+.no-explore-books a {
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 12px;
+}
+
+/* Responsive Explore page */
+
+@media (max-width: 1100px) {
+    .explore-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .explore-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .explore-image {
+        height: 190px;
+    }
+
+    .dashboard-page .form-container {
+        padding: 22px;
+    }
+
+    .dashboard-page .form-heading h1 {
+        font-size: 25px;
+    }
+}
+
+@media (max-width: 380px) {
+    .explore-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .explore-image {
+        height: 230px;
+    }
+}

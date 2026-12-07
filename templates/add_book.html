@@ -1,206 +1,261 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Add a Book | BOOK Exchange</title>
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
 </head>
 
-<body>
+<body class="dashboard-page">
 
-<!-- NAVIGATION BAR -->
-<header class="navbar">
+<div class="dashboard">
 
-    <a href="/" class="logo">BOOK <span>Exchange.</span></a>
+    <!-- SAME HOMEPAGE SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
 
-    <nav class="nav-links">
-        <a href="/">Home</a>
-        <a href="/books">Explore Books</a>
-        <a href="/add-book">Add Book</a>
-    </nav>
+        <a href="/" class="brand">
+            <span class="brand-icon">B</span>
+            BOOK Exchange
+        </a>
 
-    <a href="/books" class="nav-button">Browse Books</a>
+        <div class="side-menu">
 
-</header>
+            <span class="menu-label">MENU</span>
 
+            <a href="/" class="side-link">
+                <span>⌂</span> Home
+            </a>
 
-<!-- ADD BOOK SECTION -->
-<section class="form-section">
+            <a href="/books" class="side-link">
+                <span>♧</span> Community
+            </a>
 
-    <div class="form-container">
+            <a href="/books" class="side-link">
+                <span>▤</span> Explore Books
+            </a>
 
-        <div class="form-heading">
+            <a href="/add-book" class="side-link active">
+                <span>＋</span> Add a Book
+            </a>
 
-            <span class="eyebrow">SHARE YOUR KNOWLEDGE</span>
+            <span class="menu-label second-label">YOUR SPACE</span>
 
-            <h1>Add Your <span>Book</span></h1>
-
-            <p>
-                Give your old book a new home.
-                Fill in the details below.
-            </p>
+            <a href="/add-book" class="side-link">
+                <span>♡</span> Share a Book
+            </a>
 
         </div>
 
+        <div class="swap-widget">
+            <div class="swap-widget-icon">↔</div>
+            <h3>Ready to swap?</h3>
+            <p>Give your books a new home and discover your next favourite read.</p>
+            <a href="/add-book">Start exchanging →</a>
+        </div>
 
-        <!-- FLASH MESSAGES -->
-        {% with messages = get_flashed_messages(with_categories=true) %}
-            {% for category, message in messages %}
-                <div class="alert {{ category }}">
-                    {{ message }}
-                </div>
-            {% endfor %}
-        {% endwith %}
+        <div class="sidebar-bottom">
+            <span class="online-dot"></span>
+            Happy reading!
+        </div>
 
-
-        <!-- ADD BOOK FORM -->
-        <form method="POST"
-              action="{{ url_for('add_book') }}"
-              enctype="multipart/form-data">
-
-            <label for="title">Book Title *</label>
-
-            <input type="text"
-                   id="title"
-                   name="title"
-                   placeholder="Enter book title"
-                   maxlength="150"
-                   required>
+    </aside>
 
 
-            <label for="author">Author Name *</label>
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
 
-            <input type="text"
-                   id="author"
-                   name="author"
-                   placeholder="Enter author name"
-                   maxlength="120"
-                   required>
+        <!-- TOPBAR -->
+        <header class="topbar">
 
+            <button class="mobile-menu"
+                    id="sidebarToggle"
+                    aria-label="Open menu">☰</button>
 
-            <label for="category">Book Category *</label>
-
-            <select id="category" name="category" required>
-
-                <option value="">Select category</option>
-                <option>Fiction</option>
-                <option>Education</option>
-                <option>Science</option>
-                <option>Technology</option>
-                <option>Self Help</option>
-                <option>Finance</option>
-                <option>History</option>
-                <option>Biography</option>
-                <option>Lifestyle</option>
-                <option>Other</option>
-
-            </select>
-
-
-            <label for="condition">Book Condition *</label>
-
-            <select id="condition" name="condition" required>
-
-                <option value="">Select condition</option>
-                <option>Like New</option>
-                <option>Good</option>
-                <option>Acceptable</option>
-
-            </select>
-
-
-            <label for="description">Book Description</label>
-
-            <textarea id="description"
-                      name="description"
-                      rows="4"
-                      maxlength="1000"
-                      placeholder="Write something about your book..."></textarea>
-
-
-            <!-- BOOK IMAGE UPLOAD -->
-            <label for="bookImage">Upload Book Image (Optional)</label>
-
-            <input type="file"
-                   name="image"
-                   id="bookImage"
-                   accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
-
-            <p class="form-note">
-                Select an image directly from your phone or computer.
-                Accepted formats: JPG, PNG and WebP.
-                Maximum size: 5 MB.
-            </p>
-
-
-            <!-- IMAGE PREVIEW -->
-            <div id="imagePreviewContainer" style="display:none;">
-
-                <p>Image Preview:</p>
-
-                <img id="imagePreview"
-                     alt="Selected book image"
-                     style="max-width:200px; max-height:200px; border-radius:10px; object-fit:contain;">
-
-                <button type="button"
-                        id="removeImage"
-                        style="display:block; margin-top:10px;">
-
-                    Remove Image
-
-                </button>
-
+            <div class="location">
+                <span>⌖</span>
+                <span>My Reading Space</span>
             </div>
 
+            <form action="/" method="GET" class="top-search">
+                <span>⌕</span>
+                <input type="text"
+                       name="q"
+                       placeholder="Search books, authors, topics...">
+                <button type="submit">Search</button>
+            </form>
 
-            <!-- SUBMIT BUTTON -->
-            <button type="submit" class="submit-button">
-                Add Book to BOOK Exchange
-            </button>
+            <a href="/books" class="top-add">Browse Books</a>
 
-        </form>
-
-
-        <a href="/" class="back-link">← Back to Home</a>
-
-    </div>
-
-</section>
+        </header>
 
 
-<!-- FOOTER -->
-<footer>
+        <!-- ADD BOOK CONTENT -->
+        <div class="page-content">
 
-    <div class="footer-logo">
-        BOOK <span>Exchange.</span>
-    </div>
+            <section class="form-section">
 
-    <p>Exchange Books. Share Knowledge. Build Connections.</p>
+                <div class="form-container">
 
-    <p class="footer-credit">
-        MADE with ❤️ | Built by Monika.
-    </p>
+                    <div class="form-heading">
 
-</footer>
+                        <span class="welcome-tag">SHARE YOUR KNOWLEDGE</span>
+
+                        <h1>Share a Book, <span>Spread Knowledge</span></h1>
+
+                        <p>
+                            Give your old book a new home.
+                            Fill in the details below.
+                        </p>
+
+                    </div>
+
+
+                    <!-- FLASH MESSAGES -->
+                    {% with messages = get_flashed_messages(with_categories=true) %}
+                        {% for category, message in messages %}
+                            <div class="alert {{ category }}">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    {% endwith %}
+
+
+                    <!-- ADD BOOK FORM -->
+                    <form method="POST"
+                          action="{{ url_for('add_book') }}"
+                          enctype="multipart/form-data">
+
+                        <label for="title">Book Title *</label>
+
+                        <input type="text"
+                               id="title"
+                               name="title"
+                               placeholder="Enter book title"
+                               maxlength="150"
+                               required>
+
+
+                        <label for="author">Author Name *</label>
+
+                        <input type="text"
+                               id="author"
+                               name="author"
+                               placeholder="Enter author name"
+                               maxlength="120"
+                               required>
+
+
+                        <label for="category">Book Category *</label>
+
+                        <select id="category" name="category" required>
+                            <option value="">Select category</option>
+                            <option>Fiction</option>
+                            <option>Education</option>
+                            <option>Science</option>
+                            <option>Technology</option>
+                            <option>Self Help</option>
+                            <option>Finance</option>
+                            <option>History</option>
+                            <option>Biography</option>
+                            <option>Lifestyle</option>
+                            <option>Other</option>
+                        </select>
+
+
+                        <label for="condition">Book Condition *</label>
+
+                        <select id="condition" name="condition" required>
+                            <option value="">Select condition</option>
+                            <option>Like New</option>
+                            <option>Good</option>
+                            <option>Acceptable</option>
+                        </select>
+
+
+                        <label for="description">Book Description</label>
+
+                        <textarea id="description"
+                                  name="description"
+                                  rows="4"
+                                  maxlength="1000"
+                                  placeholder="Write something about your book..."></textarea>
+
+
+                        <!-- IMAGE UPLOAD -->
+                        <label for="bookImage">Upload Book Image (Optional)</label>
+
+                        <input type="file"
+                               name="image"
+                               id="bookImage"
+                               accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
+
+                        <p class="form-note">
+                            Select an image from your phone or computer.
+                            Accepted formats: JPG, PNG and WebP.
+                            Maximum size: 5 MB.
+                        </p>
+
+
+                        <!-- IMAGE PREVIEW -->
+                        <div id="imagePreviewContainer" style="display:none;">
+
+                            <p>Image Preview:</p>
+
+                            <img id="imagePreview"
+                                 alt="Selected book image"
+                                 style="max-width:200px; max-height:200px; border-radius:10px; object-fit:contain;">
+
+                            <button type="button"
+                                    id="removeImage"
+                                    style="display:block; margin-top:10px;">
+                                Remove Image
+                            </button>
+
+                        </div>
+
+
+                        <button type="submit" class="submit-button">
+                            Add Book to BOOK Exchange
+                        </button>
+
+                    </form>
+
+                    <a href="/" class="back-link">← Back to Home</a>
+
+                </div>
+
+            </section>
+
+
+            <footer class="dashboard-footer">
+                <p>© 2026 BOOK Exchange. Share Knowledge.</p>
+                <span class="creator-credit">MADE with ❤️ | Built by Monika.</span>
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
 
 
 <!-- IMAGE PREVIEW JAVASCRIPT -->
 <script>
-
 const bookImage = document.getElementById("bookImage");
-
 const imagePreview = document.getElementById("imagePreview");
-
 const previewContainer = document.getElementById("imagePreviewContainer");
-
 const removeImage = document.getElementById("removeImage");
 
 let previewUrl = null;
-
 
 bookImage.addEventListener("change", function () {
 
@@ -224,56 +279,40 @@ bookImage.addEventListener("change", function () {
     ];
 
     if (!allowedTypes.includes(file.type)) {
-
         alert("Please select a JPG, PNG or WebP image.");
-
         this.value = "";
-
         previewContainer.style.display = "none";
-
         return;
     }
 
     if (file.size > 5 * 1024 * 1024) {
-
         alert("Image size must be less than 5 MB.");
-
         this.value = "";
-
         previewContainer.style.display = "none";
-
         return;
     }
 
     previewUrl = URL.createObjectURL(file);
-
     imagePreview.src = previewUrl;
-
     previewContainer.style.display = "block";
 
 });
 
-
-/* REMOVE SELECTED IMAGE */
 removeImage.addEventListener("click", function () {
 
     bookImage.value = "";
-
     imagePreview.removeAttribute("src");
-
     previewContainer.style.display = "none";
 
     if (previewUrl) {
-
         URL.revokeObjectURL(previewUrl);
-
         previewUrl = null;
-
     }
 
 });
-
 </script>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
 
 </body>
 </html>
